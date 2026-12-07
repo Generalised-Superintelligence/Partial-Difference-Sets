@@ -15,7 +15,7 @@ groups C₉₁ ⋊ C₃ it has one. GSI's discovery engine decided all 31.
 | Path | What it checks | Command | Time |
 |---|---|---|---|
 | `lean/` | the four existence results in Lean 4: the group laws of ℤ/n ⋊ ℤ/m; the five sets D = X H X⁻¹ − e at every element of the group; that they are the sets of the data file; that the two groups ℤ/91 ⋊ ℤ/3 are not isomorphic | `lake build` | 30 s |
-| `checks/gsi-r-0021/check.py` | the digests; the four constructions, five sets, at every element of the group; the base blocks in ℤ/101; the two groups C₉₁ ⋊ C₃ and the designs S(2,6,91) of Mills and McCalla; the arithmetic of the 27 case and group pairs; the A₀ stage with exact tests and parity certificates; controls | `python3 check.py` | 33 s |
+| `checks/gsi-r-0021/check.py` | the digests; the four constructions, five sets, at every element of the group; the base blocks in ℤ/101; the two groups C₉₁ ⋊ C₃ and the designs S(2,6,91) of Mills and McCalla; the arithmetic of the 27 case and group pairs; the A₀ stage with exact tests and parity certificates; controls | `python3 check.py` | 32 s |
 
 ## The Lean proofs
 

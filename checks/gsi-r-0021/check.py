@@ -708,8 +708,8 @@ def step1b():
     say('  %d classes: %s' % (len(found), sorted(found)))
     require(len(found) == 2, 'exactly two base-block classes in Z_101')
     objs = load('constructions.json')
-    mine = {min(tuple(sorted((u * x + c) % n for x in o['X'])) for u in range(1, n) for c in range(n)) for o in objs if o['n'] == 101}
-    require(mine == found, 'our two 505 base blocks are these two classes')
+    built = {min(tuple(sorted((u * x + c) % n for x in o['X'])) for u in range(1, n) for c in range(n)) for o in objs if o['n'] == 101}
+    require(built == found, 'the two constructed 505 base blocks are these two classes')
 
 
 def step2(objs):
@@ -743,10 +743,10 @@ def step2(objs):
         if o['params'][0] != 273:
             continue
         f, X = o['f'], o['X']
-        ours = blocks([[pow(f, c, n) * x % n for x in X] for c in range(3)])
-        require(len(ours) == 273 and is_design(ours), 'our blocks form an S(2,6,91), f = %d' % f)
+        built = blocks([[pow(f, c, n) * x % n for x in X] for c in range(3)])
+        require(len(built) == 273 and is_design(built), 'the constructed blocks form an S(2,6,91), f = %d' % f)
         hits = [(name, u) for name, bl in published.items() for u in range(1, n) if gcd(u, n) == 1
-                and {frozenset(u * x % n for x in B) for B in ours} == bl]
+                and {frozenset(u * x % n for x in B) for B in built} == bl]
         say('  f = %2d: 273 blocks, a 2-(91,6,1) design; equal to %s' % (
             f, '; '.join('%s under x -> %dx' % (nm, u) for nm, u in hits[:2]) or 'no published design'))
         require(bool(hits), 'identification with a published design, f = %d' % f)
