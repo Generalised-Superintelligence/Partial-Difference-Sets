@@ -1,0 +1,5 @@
+name = "PartialDifferenceSets"
+defaultTargets = ["PartialDifferenceSets"]
+
+[[lean_lib]]
+name = "PartialDifferenceSets"
